@@ -26,21 +26,65 @@ Built for Question One of the Enterprise Java assignment.
 
 ## Project structure
 
-```
-src/main/java/ke/ac/kwust/unitreg/
-  entity/       Student, Unit, Registration (JPA entities)
-  repository/   StudentRepository, UnitRepository, RegistrationRepository
-  service/      AuthService, RegistrationService, RegistrationRules, UnitSelection, RegistrationException
-  security/     AuthFilter, PasswordHasher
-  web/          LoginServlet, LogoutServlet, UnitsServlet, SummaryServlet, Flash
-  config/       DataSeeder (demo students and units)
-src/main/resources/META-INF/persistence.xml
-src/main/webapp/
-  WEB-INF/web.xml, WEB-INF/beans.xml
-  WEB-INF/views/  login.jsp, units.jsp, summary.jsp, confirmed.jsp, error.jsp
-  css/style.css
-src/test/java/   RegistrationRulesTest, PasswordHasherTest (JUnit 5)
-sql/schema.sql   MySQL schema for reference
+```text
+Java-EE-Online-Unit-Registration-System/
+├── pom.xml                                       # Maven build: WAR packaging, Jakarta EE 10 API, JUnit 5
+├── README.md
+├── .gitignore
+├── sql/
+│   └── schema.sql                                # MySQL schema for reference
+└── src/
+    ├── main/
+    │   ├── java/ke/ac/kwust/unitreg/
+    │   │   ├── config/
+    │   │   │   └── DataSeeder.java               # Demo students and units on first start
+    │   │   ├── entity/                           # Persistence tier: JPA entities
+    │   │   │   ├── Registration.java
+    │   │   │   ├── Student.java
+    │   │   │   └── Unit.java
+    │   │   ├── repository/                       # Persistence tier: EntityManager + JPQL
+    │   │   │   ├── RegistrationRepository.java
+    │   │   │   ├── StudentRepository.java
+    │   │   │   └── UnitRepository.java
+    │   │   ├── security/
+    │   │   │   ├── AuthFilter.java               # Guards /student/*, checks CSRF token
+    │   │   │   └── PasswordHasher.java           # Salted PBKDF2 hashing
+    │   │   ├── service/                          # Business tier
+    │   │   │   ├── AuthService.java
+    │   │   │   ├── RegistrationException.java
+    │   │   │   ├── RegistrationRules.java        # 8-unit limit and duplicate check
+    │   │   │   ├── RegistrationService.java      # @Transactional confirm
+    │   │   │   └── UnitSelection.java            # @SessionScoped selection
+    │   │   └── web/                              # Presentation tier: servlets
+    │   │       ├── Flash.java
+    │   │       ├── LoginServlet.java
+    │   │       ├── LogoutServlet.java
+    │   │       ├── SummaryServlet.java
+    │   │       └── UnitsServlet.java
+    │   ├── resources/
+    │   │   └── META-INF/
+    │   │       └── persistence.xml               # Persistence unit unitregPU -> jdbc/unitregDS
+    │   └── webapp/
+    │       ├── index.jsp                         # Redirects to /login
+    │       ├── css/
+    │       │   └── style.css
+    │       └── WEB-INF/
+    │           ├── beans.xml
+    │           ├── web.xml                       # Session, HTTPS and error-page config
+    │           └── views/                        # Presentation tier: JSP pages
+    │               ├── confirmed.jsp
+    │               ├── error.jsp
+    │               ├── footer.jspf
+    │               ├── header.jspf
+    │               ├── login.jsp
+    │               ├── summary.jsp
+    │               └── units.jsp
+    └── test/
+        └── java/ke/ac/kwust/unitreg/
+            ├── security/
+            │   └── PasswordHasherTest.java
+            └── service/
+                └── RegistrationRulesTest.java
 ```
 
 ## Build and test
