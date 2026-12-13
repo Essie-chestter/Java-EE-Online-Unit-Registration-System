@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd"
+             version="3.0">
+    <persistence-unit name="unitregPU" transaction-type="JTA">
+        <!-- Created on the server: see README, "Deploy to Payara Server". -->
+        <jta-data-source>jdbc/unitregDS</jta-data-source>
+        <class>ke.ac.kwust.unitreg.entity.Student</class>
+        <class>ke.ac.kwust.unitreg.entity.Unit</class>
+        <class>ke.ac.kwust.unitreg.entity.Registration</class>
+        <exclude-unlisted-classes>true</exclude-unlisted-classes>
+        <properties>
+            <!-- Creates missing tables on first deploy; keeps existing data. -->
+            <property name="jakarta.persistence.schema-generation.database.action" value="create"/>
+        </properties>
+    </persistence-unit>
+</persistence>
