@@ -61,6 +61,6 @@ public class SummaryServlet extends HttpServlet {
             // e.g. the unique constraint fired because the same student confirmed in two tabs
             Flash.error(req.getSession(), "Registration could not be saved. Please try again.");
         }
-        resp.sendRedirect(req.getContextPath() + "/student/summary");
+        Redirects.to(resp, req.getContextPath() + "/student/summary");
     }
 }

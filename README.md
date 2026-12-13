@@ -31,6 +31,11 @@ Java-EE-Online-Unit-Registration-System/
 ├── pom.xml                                       # Maven build: WAR packaging, Jakarta EE 10 API, JUnit 5
 ├── README.md
 ├── .gitignore
+├── .devcontainer/
+│   └── devcontainer.json                         # GitHub Codespaces environment
+├── demo/
+│   ├── postboot.asadmin                          # Creates the H2 data source for the demo
+│   └── run-demo.sh                               # Runs the app on Payara Micro + H2
 ├── sql/
 │   └── schema.sql                                # MySQL schema for reference
 └── src/
@@ -59,6 +64,7 @@ Java-EE-Online-Unit-Registration-System/
     │   │       ├── Flash.java
     │   │       ├── LoginServlet.java
     │   │       ├── LogoutServlet.java
+    │   │       ├── Redirects.java                # Proxy-safe redirects
     │   │       ├── SummaryServlet.java
     │   │       └── UnitsServlet.java
     │   ├── resources/
@@ -85,6 +91,30 @@ Java-EE-Online-Unit-Registration-System/
             │   └── PasswordHasherTest.java
             └── service/
                 └── RegistrationRulesTest.java
+```
+
+## Run it in GitHub Codespaces (no installing)
+
+Use this to see the real application running, for example to take screenshots.
+It runs the same code on Payara Micro with an H2 database instead of MySQL.
+
+1. On the repository page, click **Code**, open the **Codespaces** tab and click **Create codespace on main**.
+2. When the editor has loaded, run this in its terminal:
+   ```bash
+   ./demo/run-demo.sh
+   ```
+3. Wait for the line saying Payara Micro is ready. Open the **Ports** tab, click the globe icon next to port 8080,
+   and add `/unitreg/` to the end of the address.
+4. Log in with `BIT/001/2024` and password `Student@2026`.
+
+The demo copy turns off the HTTPS-only rule, because Codespaces already serves the page over HTTPS.
+Data is kept in `/tmp/unitregdb` inside the codespace.
+
+To see the saved rows for a screenshot, stop the server with Ctrl+C and run:
+
+```bash
+java -cp .demo-lib/h2.jar org.h2.tools.Shell -url jdbc:h2:/tmp/unitregdb -user sa -password sa \
+  -sql "SELECT s.reg_no, r.semester, u.code, u.title FROM registrations r JOIN students s ON s.id = r.student_id JOIN registration_units ru ON ru.registration_id = r.id JOIN units u ON u.id = ru.unit_id ORDER BY u.code"
 ```
 
 ## Build and test

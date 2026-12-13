@@ -10,6 +10,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import java.io.IOException;
+import ke.ac.kwust.unitreg.web.Redirects;
 
 /**
  * Guards every /student/* URL: only a logged-in student gets through, and every POST
@@ -29,7 +30,7 @@ public class AuthFilter implements Filter {
         HttpSession session = req.getSession(false);
 
         if (session == null || session.getAttribute(STUDENT_ID) == null) {
-            resp.sendRedirect(req.getContextPath() + "/login");
+            Redirects.to(resp, req.getContextPath() + "/login");
             return;
         }
         if ("POST".equalsIgnoreCase(req.getMethod())) {

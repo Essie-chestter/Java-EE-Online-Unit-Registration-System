@@ -28,7 +28,7 @@ public class UnitsServlet extends HttpServlet {
             throws ServletException, IOException {
         Long studentId = (Long) req.getSession().getAttribute(AuthFilter.STUDENT_ID);
         if (registrationService.existingRegistration(studentId, selection.getSemester()).isPresent()) {
-            resp.sendRedirect(req.getContextPath() + "/student/summary");
+            Redirects.to(resp, req.getContextPath() + "/student/summary");
             return;
         }
         req.setAttribute("units", registrationService.availableUnits(selection.getSemester()));
@@ -56,6 +56,6 @@ public class UnitsServlet extends HttpServlet {
         } catch (RegistrationException e) {
             Flash.error(session, e.getMessage());
         }
-        resp.sendRedirect(req.getContextPath() + "/student/units");   // Post-Redirect-Get
+        Redirects.to(resp, req.getContextPath() + "/student/units");   // Post-Redirect-Get
     }
 }

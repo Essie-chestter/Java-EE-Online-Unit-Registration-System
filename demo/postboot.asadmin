@@ -1,0 +1,2 @@
+create-jdbc-connection-pool --datasourceclassname=org.h2.jdbcx.JdbcDataSource --restype=javax.sql.DataSource --property=user=sa:password=sa:url=jdbc\:h2\:/tmp/unitregdb unitregPool
+create-jdbc-resource --connectionpoolid=unitregPool jdbc/unitregDS

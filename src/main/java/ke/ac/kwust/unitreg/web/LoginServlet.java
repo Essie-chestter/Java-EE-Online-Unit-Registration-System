@@ -27,7 +27,7 @@ public class LoginServlet extends HttpServlet {
             throws ServletException, IOException {
         HttpSession session = req.getSession(false);
         if (session != null && session.getAttribute(AuthFilter.STUDENT_ID) != null) {
-            resp.sendRedirect(req.getContextPath() + "/student/units");
+            Redirects.to(resp, req.getContextPath() + "/student/units");
             return;
         }
         req.getRequestDispatcher("/WEB-INF/views/login.jsp").forward(req, resp);
@@ -60,7 +60,7 @@ public class LoginServlet extends HttpServlet {
         session.setAttribute("studentName", student.get().getFullName());
         session.setAttribute("regNo", student.get().getRegNo());
         session.setAttribute(AuthFilter.CSRF_TOKEN, UUID.randomUUID().toString());
-        resp.sendRedirect(req.getContextPath() + "/student/units");
+        Redirects.to(resp, req.getContextPath() + "/student/units");
     }
 
     private void showError(HttpServletRequest req, HttpServletResponse resp, String message)

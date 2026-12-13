@@ -9,3 +9,4 @@ target/
 .classpath
 nbproject/
 .DS_Store
+.demo-lib/

@@ -17,6 +17,6 @@ public class LogoutServlet extends HttpServlet {
         if (session != null) {
             session.invalidate();                  // also discards the session-scoped UnitSelection
         }
-        resp.sendRedirect(req.getContextPath() + "/login?loggedOut=true");
+        Redirects.to(resp, req.getContextPath() + "/login?loggedOut=true");
     }
 }
